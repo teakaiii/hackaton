@@ -1,0 +1,56 @@
+CONCERNTRACK - SETUP INSTRUCTIONS
+==================================
+
+QUICK START (Windows):
+---------------------
+1. Install Node.js from https://nodejs.org/ (Download LTS version)
+2. Double-click the "START-HERE.bat" file
+3. Wait for installation and server to start
+4. Open http://localhost:3000 in your browser
+
+DEMO CREDENTIALS:
+-----------------
+Student Login:
+  Email: student@demo.com
+  Password: password123
+
+Admin Login:
+  Email: admin@demo.com
+  Password: admin123
+
+MANUAL SETUP (if bat file doesn't work):
+---------------------------------------
+1. Install Node.js from https://nodejs.org/
+2. Open Command Prompt or PowerShell
+3. Navigate to the project folder:
+   cd "C:\Users\PC-30-LAB1\Downloads\byahengapat"
+4. Install dependencies:
+   npm install
+5. Start the server:
+   npm start
+6. Open http://localhost:3000 in your browser
+
+TROUBLESHOOTING:
+----------------
+- If "npm command not found" -> Node.js is not installed properly
+- If "port 3000 already in use" -> Close other applications using port 3000
+- If page doesn't load -> Check if server started successfully
+
+FEATURES INCLUDED:
+------------------
+✓ Complete Student Portal
+✓ Complete Admin Portal  
+✓ Login System with Role-based Access
+✓ Concern Submission Form
+✓ Real-time Status Tracking
+✓ Dashboard with Statistics
+✓ Responsive Design (Mobile & Desktop)
+✓ Modern UI with Bootstrap 5
+✓ Sample Data for Demo
+
+HACKATHON READY:
+----------------
+This application is fully functional and ready for hackathon demonstration.
+All core features are implemented with sample data.
+
+For questions or issues, refer to the README.md file.

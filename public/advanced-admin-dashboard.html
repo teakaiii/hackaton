@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Admin Dashboard - ConcernTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(45deg, #0EA5E9, #14B8A6);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .metric-card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #0EA5E9, #14B8A6);
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #0EA5E9;
+        }
+        .sla-card {
+            border-left: 4px solid #28a745;
+        }
+        .sla-warning {
+            border-left-color: #ffc107;
+        }
+        .sla-danger {
+            border-left-color: #dc3545;
+        }
+        .export-btn {
+            background: linear-gradient(45deg, #0EA5E9, #14B8A6);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+        }
+        .department-stats {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-clipboard-list me-2"></i>ConcernTrack
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="advanced-admin-dashboard.html">
+                            <i class="fas fa-chart-line me-2"></i>Advanced Analytics
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <span class="navbar-text me-3">
+                        <i class="fas fa-user-shield me-2"></i>
+                        <span id="userName">Loading...</span>
+                    </span>
+                    <a class="nav-link" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2><i class="fas fa-chart-line me-2"></i>Advanced Analytics Dashboard</h2>
+                <p class="text-muted">Comprehensive metrics and SLA monitoring</p>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-number" id="totalConcerns">0</div>
+                        <div class="text-muted">Total Concerns</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-number" id="avgResponseTime">0</div>
+                        <div class="text-muted">Avg Response (hrs)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-number" id="escalationRate">0%</div>
+                        <div class="text-muted">Escalation Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card metric-card">
+                    <div class="card-body text-center">
+                        <div class="metric-number" id="resolvedCount">0</div>
+                        <div class="text-muted">Resolved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Workflow -->
+        <div class="row mb-4">
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">Submitted</h5>
+                        <div class="h4" id="submittedCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">Routed</h5>
+                        <div class="h4" id="routedCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Read</h5>
+                        <div class="h4" id="readCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-secondary">Screened</h5>
+                        <div class="h4" id="screenedCount">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Resolved</h5>
+                        <div class="h4" id="resolvedCount2">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 mb-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">Escalated</h5>
+                        <div class="h4" id="escalatedCount">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Statistics -->
+        <div class="department-stats">
+            <h4><i class="fas fa-building me-2"></i>Department Performance</h4>
+            <div id="departmentStats">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5><i class="fas fa-download me-2"></i>Export Reports</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Format</label>
+                                <select class="form-select" id="exportFormat">
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" id="exportCategory">
+                                    <option value="">All Categories</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="financial">Financial</option>
+                                    <option value="welfare">Welfare</option>
+                                    <option value="it">IT</option>
+                                    <option value="facilities">Facilities</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Department</label>
+                                <select class="form-select" id="exportDepartment">
+                                    <option value="">All Departments</option>
+                                    <option value="academic">Academic Affairs</option>
+                                    <option value="financial">Financial Aid</option>
+                                    <option value="welfare">Student Welfare</option>
+                                    <option value="it">IT Support</option>
+                                    <option value="facilities">Facilities</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button class="btn export-btn w-100" onclick="exportData()">
+                                    <i class="fas fa-download me-2"></i>Export Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLA Monitoring -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5><i class="fas fa-clock me-2"></i>SLA Compliance Monitoring</h5>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>SLA Rules:</strong><br>
+                            • Auto-escalate if >2 days and not read<br>
+                            • Auto-escalate if >5 days and not screened<br>
+                            • Current escalation rate: <span id="slaRate">0%</span>
+                        </div>
+                        <div id="slaViolations">
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+
+        // Check authentication
+        function checkAuth() {
+            const userStr = sessionStorage.getItem('user');
+            if (!userStr) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            
+            const user = JSON.parse(userStr);
+            if (user.role !== 'admin') {
+                window.location.href = 'login.html';
+                return null;
+            }
+            
+            return user;
+        }
+
+        // Load dashboard statistics
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/dashboard/stats');
+                const stats = await response.json();
+                
+                // Update metrics
+                document.getElementById('totalConcerns').textContent = stats.total;
+                document.getElementById('avgResponseTime').textContent = stats.avgResponseTime;
+                document.getElementById('escalationRate').textContent = stats.escalationRate + '%';
+                document.getElementById('resolvedCount').textContent = stats.resolved;
+                
+                // Update workflow counts
+                document.getElementById('submittedCount').textContent = stats.submitted;
+                document.getElementById('routedCount').textContent = stats.routed;
+                document.getElementById('readCount').textContent = stats.read;
+                document.getElementById('screenedCount').textContent = stats.screened;
+                document.getElementById('resolvedCount2').textContent = stats.resolved;
+                document.getElementById('escalatedCount').textContent = stats.escalated;
+                document.getElementById('slaRate').textContent = stats.escalationRate + '%';
+                
+                // Update department stats
+                displayDepartmentStats(stats.departmentStats);
+                
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Display department statistics
+        function displayDepartmentStats(departmentStats) {
+            const container = document.getElementById('departmentStats');
+            
+            container.innerHTML = departmentStats.map(dept => `
+                <div class="row mb-3 align-items-center">
+                    <div class="col-md-3">
+                        <strong>${dept.department}</strong>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="badge bg-primary">Total: ${dept.total}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="badge bg-success">Resolved: ${dept.resolved}</span>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="badge bg-danger">Escalated: ${dept.escalated}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Export data
+        async function exportData() {
+            try {
+                const format = document.getElementById('exportFormat').value;
+                const category = document.getElementById('exportCategory').value;
+                const department = document.getElementById('exportDepartment').value;
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                
+                const params = new URLSearchParams({
+                    format,
+                    ...(category && { category }),
+                    ...(department && { department }),
+                    ...(startDate && { startDate }),
+                    ...(endDate && { endDate })
+                });
+                
+                const response = await fetch(`/api/export?${params}`);
+                
+                if (format === 'csv') {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'concerns_export.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                } else {
+                    const data = await response.json();
+                    console.log('Export data:', data);
+                }
+                
+            } catch (error) {
+                console.error('Export error:', error);
+                alert('Error exporting data: ' + error.message);
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            currentUser = checkAuth();
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.name;
+                loadStats();
+                
+                // Refresh stats every 30 seconds
+                setInterval(loadStats, 30000);
+            }
+        });
+    </script>
+</body>
+</html>

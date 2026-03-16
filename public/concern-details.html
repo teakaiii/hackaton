@@ -12,11 +12,11 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .navbar {
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         .concern-header {
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
             color: white;
             border-radius: 15px;
             padding: 2rem;
@@ -38,7 +38,7 @@
             padding: 0.4rem 0.8rem;
         }
         .timeline-item {
-            border-left: 3px solid #667eea;
+            border-left: 3px solid #0EA5E9;
             padding-left: 1.5rem;
             margin-bottom: 1.5rem;
             position: relative;
@@ -47,11 +47,11 @@
             content: '';
             position: absolute;
             left: -8px;
-            top: 5px;
+            top: 0;
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: #667eea;
+            background: #0EA5E9;
         }
         .comment-box {
             background: #f8f9fa;
@@ -60,7 +60,7 @@
             margin-bottom: 1rem;
         }
         .btn-primary-custom {
-            background: linear-gradient(45deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
             border: none;
             border-radius: 25px;
             padding: 10px 25px;
@@ -68,7 +68,7 @@
         }
         .btn-primary-custom:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
         }
     </style>
 </head>
@@ -256,15 +256,98 @@
             }
 
             try {
-                const response = await fetch(`/api/concerns/${concernId}`);
-                const data = await response.json();
+                console.log('Loading concern details from localStorage for ID:', concernId);
                 
-                if (!data.concern) {
-                    throw new Error('Concern not found');
+                // Load concerns from localStorage
+                const storedConcerns = JSON.parse(localStorage.getItem('submittedConcerns') || '[]');
+                console.log('All stored concerns:', storedConcerns);
+                
+                // Find the specific concern
+                const concern = storedConcerns.find(c => c.id == concernId);
+                
+                if (!concern) {
+                    console.log('Concern not found in localStorage, checking sample data...');
+                    
+                    // Check sample data if not found in localStorage
+                    const sampleConcerns = [
+                        {
+                            id: 1,
+                            title: "Library Computer Issues",
+                            category: "Technical",
+                            priority: "medium",
+                            status: "Submitted",
+                            date: "2024-01-15",
+                            studentName: "John Doe",
+                            studentId: "2024001",
+                            description: "Several computers in the main library are not working properly. Some have software issues and others have hardware problems affecting student work.",
+                            submittedAt: "2024-01-15T10:30:00Z"
+                        },
+                        {
+                            id: 2,
+                            title: "Campus WiFi Connectivity",
+                            category: "Technical", 
+                            priority: "high",
+                            status: "In Progress",
+                            date: "2024-01-14",
+                            studentName: "Jane Smith",
+                            studentId: "2024002",
+                            description: "WiFi connection is unstable in the Science Building. Students are experiencing frequent disconnections during online classes.",
+                            submittedAt: "2024-01-14T14:15:00Z"
+                        },
+                        {
+                            id: 3,
+                            title: "Cafeteria Food Quality",
+                            category: "Facilities",
+                            priority: "low",
+                            status: "Resolved",
+                            date: "2024-01-13",
+                            studentName: "Mike Johnson",
+                            studentId: "2024003",
+                            description: "Food quality in the main cafeteria has declined recently. Students are concerned about hygiene and taste of the meals served.",
+                            submittedAt: "2024-01-13T09:45:00Z"
+                        }
+                    ];
+                    
+                    const sampleConcern = sampleConcerns.find(c => c.id == concernId);
+                    if (sampleConcern) {
+                        concernData = sampleConcern;
+                    } else {
+                        throw new Error('Concern not found');
+                    }
+                } else {
+                    concernData = concern;
                 }
                 
-                concernData = data.concern;
-                displayConcernDetails(data.concern, data.logs);
+                console.log('Found concern:', concernData);
+                
+                // Load real activity logs from localStorage
+                const activityLogs = JSON.parse(localStorage.getItem('activityLogs') || '[]');
+                const concernLogs = activityLogs.filter(log => log.concernId == concernId);
+                
+                // If no logs exist, create initial submission log
+                if (concernLogs.length === 0) {
+                    const initialLog = {
+                        id: Date.now(),
+                        concernId: concernId,
+                        timestamp: concernData.submittedAt || new Date().toISOString(),
+                        action: "Submitted",
+                        details: "Concern submitted by student",
+                        user: concernData.studentName || "Student",
+                        userType: "student"
+                    };
+                    
+                    // Save the initial log
+                    activityLogs.push(initialLog);
+                    localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+                    concernLogs.push(initialLog);
+                }
+                
+                // Sort logs by timestamp (newest first)
+                concernLogs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                console.log('Activity logs for concern:', concernLogs);
+                
+                displayConcernDetails(concernData, concernLogs);
                 setupNavigation();
                 
             } catch (error) {
@@ -273,6 +356,8 @@
                     <div class="alert alert-danger">
                         <i class="fas fa-exclamation-triangle me-2"></i>
                         Error loading concern: ${error.message}
+                        <br>
+                        <small>Please check if the concern ID is correct.</small>
                     </div>
                 `;
             }
@@ -349,18 +434,52 @@
                 return;
             }
             
-            timelineContainer.innerHTML = logs.map(log => `
-                <div class="timeline-item">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <div>
-                            <strong>${formatStatus(log.newStatus)}</strong>
-                            ${log.oldStatus ? `<span class="text-muted">(from ${formatStatus(log.oldStatus)})</span>` : ''}
+            // Sort logs by timestamp (oldest first for timeline)
+            const sortedLogs = [...logs].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            
+            timelineContainer.innerHTML = sortedLogs.map(log => {
+                const logDate = new Date(log.timestamp);
+                const formattedDate = logDate.toLocaleDateString();
+                const formattedTime = logDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                // Determine icon and color based on action
+                let icon = 'fas fa-circle';
+                let color = '#0EA5E9';
+                
+                if (log.action === 'Submitted') {
+                    icon = 'fas fa-paper-plane';
+                    color = '#28a745';
+                } else if (log.action === 'In Progress') {
+                    icon = 'fas fa-spinner';
+                    color = '#ffc107';
+                } else if (log.action === 'Resolved') {
+                    icon = 'fas fa-check-circle';
+                    color = '#28a745';
+                } else if (log.action === 'Closed') {
+                    icon = 'fas fa-times-circle';
+                    color = '#dc3545';
+                }
+                
+                return `
+                    <div class="timeline-item">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <strong>${log.action}</strong>
+                                ${log.oldStatus ? `<span class="text-muted">(from ${log.oldStatus.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())})</span>` : ''}
+                            </div>
+                            <small class="text-muted">${formattedDate} at ${formattedTime}</small>
                         </div>
-                        <small class="text-muted">${new Date(log.timestamp).toLocaleString()}</small>
+                        <div class="text-muted mb-2">${log.details}</div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-user me-2" style="color: ${color}; font-size: 0.8rem;"></i>
+                            <small class="text-muted">
+                                ${log.user} 
+                                ${log.userType ? `<span class="badge bg-light ms-1">${log.userType}</span>` : ''}
+                            </small>
+                        </div>
                     </div>
-                    ${log.comment ? `<div class="comment-box">${log.comment}</div>` : ''}
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         // Setup navigation based on user role
@@ -429,28 +548,75 @@
         // Update concern status
         async function updateConcernStatus(newStatus, comment) {
             try {
-                const response = await fetch(`/api/concerns/${concernData.id}/status`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        status: newStatus,
-                        comment: comment,
-                        userId: currentUser.id
-                    })
-                });
+                console.log('Updating status for concern:', concernData.id, 'to:', newStatus);
                 
-                const data = await response.json();
+                // Load concerns from localStorage
+                const storedConcerns = JSON.parse(localStorage.getItem('submittedConcerns') || '[]');
+                console.log('Current concerns:', storedConcerns);
                 
-                if (data.success) {
-                    alert('Status updated successfully!');
-                    // Reload the concern to show updated data
-                    await loadConcern();
-                } else {
-                    throw new Error(data.error || 'Failed to update status');
+                // Find and update the concern
+                const concernIndex = storedConcerns.findIndex(c => c.id == concernData.id);
+                
+                if (concernIndex === -1) {
+                    throw new Error('Concern not found in localStorage');
                 }
+                
+                // Update the concern status
+                storedConcerns[concernIndex].status = newStatus;
+                storedConcerns[concernIndex].updatedBy = currentUser.name;
+                storedConcerns[concernIndex].updatedAt = new Date().toISOString();
+                storedConcerns[concernIndex].statusComment = comment;
+                
+                // Save back to localStorage
+                localStorage.setItem('submittedConcerns', JSON.stringify(storedConcerns));
+                console.log('Updated concerns:', storedConcerns);
+                
+                // Add activity log for status change
+                const activityLogs = JSON.parse(localStorage.getItem('activityLogs') || '[]');
+                const statusLog = {
+                    id: Date.now(),
+                    concernId: concernData.id,
+                    timestamp: new Date().toISOString(),
+                    action: formatStatus(newStatus),
+                    details: comment || `Status changed to ${formatStatus(newStatus)}`,
+                    user: currentUser.name,
+                    userType: "admin",
+                    oldStatus: concernData.status
+                };
+                
+                activityLogs.push(statusLog);
+                localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+                console.log('Added activity log:', statusLog);
+                
+                // Update the current concern data
+                concernData.status = newStatus;
+                concernData.updatedBy = currentUser.name;
+                concernData.updatedAt = new Date().toISOString();
+                concernData.statusComment = comment;
+                
+                // Show success message
+                const successAlert = document.createElement('div');
+                successAlert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
+                successAlert.style.zIndex = '9999';
+                successAlert.innerHTML = `
+                    <i class="fas fa-check-circle me-2"></i>
+                    Status updated successfully!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(successAlert);
+                
+                // Remove alert after 3 seconds
+                setTimeout(() => {
+                    if (successAlert.parentElement) {
+                        successAlert.remove();
+                    }
+                }, 3000);
+                
+                // Reload the concern to show updated data
+                await loadConcern();
+                
             } catch (error) {
+                console.error('Error updating status:', error);
                 alert('Error updating status: ' + error.message);
             }
         }
@@ -469,6 +635,7 @@
         });
 
         function getStatusClass(status) {
+            if (!status) return 'bg-secondary';
             const statusClasses = {
                 'submitted': 'bg-warning',
                 'under_review': 'bg-info',
@@ -480,6 +647,7 @@
         }
 
         function getPriorityClass(priority) {
+            if (!priority) return 'bg-secondary';
             const priorityClasses = {
                 'high': 'bg-danger',
                 'medium': 'bg-warning',
@@ -489,7 +657,8 @@
         }
 
         function formatStatus(status) {
-            return status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+            if (!status) return 'Unknown';
+            return status.toString().replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
         }
 
         function goBack() {

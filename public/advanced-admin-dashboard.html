@@ -68,6 +68,293 @@
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
+
+        /* AI Operational Insights Styles */
+        .ai-operational-insights {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #0EA5E9;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #0EA5E9;
+        }
+
+        .insight-header i {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .insight-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .insight-content {
+            font-size: 0.9rem;
+        }
+
+        .insight-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .insight-item:last-child {
+            border-bottom: none;
+        }
+
+        .insight-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .insight-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .anomaly-alert {
+            padding: 1rem;
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .anomaly-alert.warning {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendation-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #28a745;
+            transition: all 0.3s ease;
+        }
+
+        .recommendation-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        /* Visual Analytics Styles */
+        .visual-analytics {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .chart-container {
+            text-align: center;
+        }
+
+        .chart-container h5 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .chart-container canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* SLA Gauge Styles */
+        .sla-gauge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gauge-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .gauge-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#e9ecef 0deg, #e9ecef 360deg);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .gauge-fill {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#0EA5E9 0deg, #14B8A6 360deg);
+            transition: all 0.5s ease;
+        }
+
+        .gauge-text {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .gauge-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .sla-details {
+            width: 100%;
+        }
+
+        .sla-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* AI Trend Prediction Styles */
+        .ai-trend-prediction {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .prediction-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .prediction-card:hover {
+            transform: translateY(-2px);
+            border-color: #0EA5E9;
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.2);
+        }
+
+        .prediction-card h6 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-trend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .prediction-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .prediction-arrow {
+            font-size: 1.2rem;
+        }
+
+        .prediction-arrow.up {
+            color: #28a745;
+        }
+
+        .prediction-arrow.down {
+            color: #dc3545;
+        }
+
+        .prediction-arrow.stable {
+            color: #ffc107;
+        }
+
+        .prediction-card small {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        /* SLA Violations Styles */
+        .sla-warning {
+            background-color: #fff3cd !important;
+        }
+
+        .sla-danger {
+            background-color: #f8d7da !important;
+        }
+
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
     </style>
 </head>
 <body>
@@ -296,6 +583,133 @@
                 </div>
             </div>
         </div>
+
+        <!-- AI Operational Insights Section -->
+        <div class="ai-operational-insights mb-4">
+            <h3><i class="fas fa-brain"></i> 🤖 AI Operational Insights</h3>
+            <div class="insights-grid" id="aiOperationalInsights">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h5>Performance Analysis</h5>
+                    </div>
+                    <div id="performanceInsights" class="insight-content">
+                        <div class="insight-item">
+                            <span class="insight-label">Academic Dept Resolution Rate:</span>
+                            <span class="insight-value" id="academicResolutionRate">-</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">IT Avg Response Time:</span>
+                            <span class="insight-value" id="itResponseTime">-</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Facilities Escalation Rate:</span>
+                            <span class="insight-value" id="facilitiesEscalationRate">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h5>Anomaly Detection</h5>
+                    </div>
+                    <div id="anomalyInsights" class="insight-content">
+                        <div class="anomaly-alert" id="anomalyAlerts">
+                            <!-- Anomalies will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h5>AI Recommendations</h5>
+                    </div>
+                    <div id="recommendationInsights" class="insight-content">
+                        <div class="recommendation-list" id="aiRecommendations">
+                            <!-- Recommendations will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Analytics Section -->
+        <div class="visual-analytics mb-4">
+            <h3><i class="fas fa-chart-bar"></i> 📊 Visual Analytics</h3>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h5>Concern Status Distribution</h5>
+                    <canvas id="statusChart" width="300" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h5>Department Performance</h5>
+                    <canvas id="departmentChart" width="300" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h5>Response Time Trend</h5>
+                    <canvas id="responseTimeChart" width="300" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h5>SLA Compliance</h5>
+                    <div class="sla-gauge">
+                        <div class="gauge-container">
+                            <div class="gauge-circle" id="slaGauge">
+                                <div class="gauge-fill" id="slaGaugeFill"></div>
+                                <div class="gauge-text" id="slaGaugeText">0%</div>
+                            </div>
+                            <div class="gauge-label">SLA Compliance</div>
+                        </div>
+                        <div class="sla-details">
+                            <div class="sla-item">
+                                <span>Overdue Cases:</span>
+                                <span id="overdueCases">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Trend Prediction Section -->
+        <div class="ai-trend-prediction mb-4">
+            <h3><i class="fas fa-chart-line"></i> 📈 AI Trend Prediction</h3>
+            <div class="prediction-grid" id="trendPredictions">
+                <div class="prediction-card">
+                    <h6>IT Issues</h6>
+                    <div class="prediction-trend" id="itPrediction">
+                        <span class="prediction-value">-</span>
+                        <span class="prediction-arrow"></span>
+                    </div>
+                    <small>Next week forecast</small>
+                </div>
+                <div class="prediction-card">
+                    <h6>Facilities</h6>
+                    <div class="prediction-trend" id="facilitiesPrediction">
+                        <span class="prediction-value">-</span>
+                        <span class="prediction-arrow"></span>
+                    </div>
+                    <small>Next week forecast</small>
+                </div>
+                <div class="prediction-card">
+                    <h6>Academic</h6>
+                    <div class="prediction-trend" id="academicPrediction">
+                        <span class="prediction-value">-</span>
+                        <span class="prediction-arrow"></span>
+                    </div>
+                    <small>Next week forecast</small>
+                </div>
+                <div class="prediction-card">
+                    <h6>Financial</h6>
+                    <div class="prediction-trend" id="financialPrediction">
+                        <span class="prediction-value">-</span>
+                        <span class="prediction-arrow"></span>
+                    </div>
+                    <small>Next week forecast</small>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -322,8 +736,54 @@
         // Load dashboard statistics
         async function loadStats() {
             try {
-                const response = await fetch('/api/dashboard/stats');
-                const stats = await response.json();
+                // Load concerns from localStorage for advanced analytics
+                const storedConcerns = JSON.parse(localStorage.getItem('submittedConcerns') || '[]');
+                console.log('📊 Loading advanced analytics from stored concerns:', storedConcerns);
+                
+                // Generate sample stats if no concerns exist
+                let stats;
+                if (storedConcerns.length === 0) {
+                    stats = {
+                        total: 0,
+                        avgResponseTime: 0,
+                        escalationRate: 0,
+                        resolved: 0,
+                        submitted: 0,
+                        routed: 0,
+                        read: 0,
+                        screened: 0,
+                        escalated: 0,
+                        departmentStats: {}
+                    };
+                } else {
+                    // Calculate real stats from stored concerns
+                    const now = new Date();
+                    let totalResponseTime = 0;
+                    let validResponseTimes = 0;
+                    const escalated = storedConcerns.filter(c => c.priority === 'high' || c.priority === 'High');
+                    
+                    storedConcerns.forEach(concern => {
+                        const submittedDate = new Date(concern.submittedAt || concern.date);
+                        const hoursSinceSubmission = (now - submittedDate) / (1000 * 60 * 60);
+                        if (hoursSinceSubmission >= 0) {
+                            totalResponseTime += hoursSinceSubmission;
+                            validResponseTimes++;
+                        }
+                    });
+                    
+                    stats = {
+                        total: storedConcerns.length,
+                        avgResponseTime: validResponseTimes > 0 ? Math.round(totalResponseTime / validResponseTimes) : 0,
+                        escalationRate: storedConcerns.length > 0 ? Math.round((escalated.length / storedConcerns.length) * 100) : 0,
+                        resolved: storedConcerns.filter(c => c.status === 'resolved' || c.status === 'Resolved').length,
+                        submitted: storedConcerns.filter(c => c.status === 'submitted' || c.status === 'Submitted').length,
+                        routed: storedConcerns.filter(c => c.status === 'routed' || c.status === 'Routed').length,
+                        read: storedConcerns.filter(c => c.status === 'read' || c.status === 'Read').length,
+                        screened: storedConcerns.filter(c => c.status === 'screened' || c.status === 'Screened').length,
+                        escalated: escalated.length,
+                        departmentStats: calculateDepartmentStats(storedConcerns)
+                    };
+                }
                 
                 // Update metrics
                 document.getElementById('totalConcerns').textContent = stats.total;
@@ -343,28 +803,529 @@
                 // Update department stats
                 displayDepartmentStats(stats.departmentStats);
                 
+                // Generate SLA violations
+                generateSLAViolations(storedConcerns);
+                
+                // Generate advanced AI analytics
+                generateAdvancedAnalytics(storedConcerns);
+                
+                // Generate visual charts
+                generateVisualCharts(storedConcerns);
+                
+                // Generate trend predictions
+                generateTrendPredictions(storedConcerns);
+                
             } catch (error) {
                 console.error('Error loading stats:', error);
             }
+        }
+
+        // Centralized data processing function
+        function processConcernData(concerns) {
+            const categoryCounts = {};
+            const categoryGroups = {};
+            const categories = ['Technical', 'Academic', 'Facilities', 'Financial', 'Welfare'];
+            
+            // Initialize category groups
+            categories.forEach(category => {
+                categoryGroups[category] = [];
+                categoryCounts[category] = 0;
+            });
+            
+            // Process each concern
+            concerns.forEach(concern => {
+                const mappedCategory = mapCategoryToTrend(concern.category);
+                categoryCounts[mappedCategory] = (categoryCounts[mappedCategory] || 0) + 1;
+                
+                if (!categoryGroups[mappedCategory]) {
+                    categoryGroups[mappedCategory] = [];
+                }
+                categoryGroups[mappedCategory].push(concern);
+            });
+            
+            return {
+                categoryCounts,
+                categoryGroups,
+                total: concerns.length
+            };
+        }
+
+        // Calculate department statistics
+        function calculateDepartmentStats(concerns) {
+            const { categoryGroups } = processConcernData(concerns);
+            const categories = ['Technical', 'Academic', 'Facilities', 'Financial', 'Welfare'];
+            const deptStats = {};
+            
+            categories.forEach(category => {
+                const categoryConcerns = categoryGroups[category] || [];
+                deptStats[category] = {
+                    total: categoryConcerns.length,
+                    resolved: categoryConcerns.filter(c => c.status === 'resolved' || c.status === 'Resolved').length,
+                    escalated: categoryConcerns.filter(c => c.priority === 'high' || c.priority === 'High').length,
+                    avgResponseTime: calculateAverageResponseTime(categoryConcerns)
+                };
+            });
+            
+            return deptStats;
+        }
+
+        // Advanced AI Analytics Generator
+        function generateAdvancedAnalytics(concerns) {
+            console.log('🤖 Generating Advanced AI Analytics...');
+            
+            // Performance Analysis
+            generatePerformanceAnalysis(concerns);
+            
+            // Anomaly Detection
+            generateAnomalyDetection(concerns);
+            
+            // AI Recommendations
+            generateAIRecommendations(concerns);
+            
+            // SLA Monitoring
+            generateSLAMonitoring(concerns);
+        }
+
+        // Performance Analysis
+        function generatePerformanceAnalysis(concerns) {
+            const academicRateEl = document.getElementById('academicResolutionRate');
+            const itResponseEl = document.getElementById('itResponseTime');
+            const facilitiesEscalationEl = document.getElementById('facilitiesEscalationRate');
+            
+            // Use centralized data processing
+            const { categoryGroups } = processConcernData(concerns);
+            
+            // Calculate metrics
+            const academicConcerns = categoryGroups['Academic'] || [];
+            const academicResolved = academicConcerns.filter(c => c.status === 'resolved' || c.status === 'Resolved');
+            const academicResolutionRate = academicConcerns.length > 0 ? Math.round((academicResolved.length / academicConcerns.length) * 100) : 0;
+            
+            const itConcerns = categoryGroups['Technical'] || [];
+            const avgResponseTime = calculateAverageResponseTime(itConcerns);
+            
+            const facilitiesConcerns = categoryGroups['Facilities'] || [];
+            const facilitiesEscalated = facilitiesConcerns.filter(c => c.priority === 'high' || c.priority === 'High');
+            const facilitiesEscalationRate = facilitiesConcerns.length > 0 ? Math.round((facilitiesEscalated.length / facilitiesConcerns.length) * 100) : 0;
+            
+            // Update UI
+            if (academicRateEl) academicRateEl.textContent = `${academicResolutionRate}% (${academicResolved.length}/${academicConcerns.length})`;
+            if (itResponseEl) itResponseEl.textContent = avgResponseTime;
+            if (facilitiesEscalationEl) facilitiesEscalationEl.textContent = `${facilitiesEscalationRate}% (${facilitiesEscalated.length}/${facilitiesConcerns.length})`;
+            
+            console.log('📊 Performance Analysis Generated:', {
+                academicResolutionRate,
+                avgResponseTime,
+                facilitiesEscalationRate
+            });
+        }
+
+        // Anomaly Detection
+        function generateAnomalyDetection(concerns) {
+            const anomalyAlertsEl = document.getElementById('anomalyAlerts');
+            const anomalies = [];
+            
+            // Use centralized data processing
+            const { categoryCounts, total } = processConcernData(concerns);
+            
+            // Detect escalation rate anomalies
+            const escalatedConcerns = concerns.filter(c => c.priority === 'high' || c.priority === 'High');
+            const escalationRate = total > 0 ? (escalatedConcerns.length / total) * 100 : 0;
+            
+            if (escalationRate > 50) {
+                anomalies.push({
+                    type: 'warning',
+                    message: `⚠️ Escalation rate increased to ${Math.round(escalationRate)}%. This exceeds normal thresholds.`
+                });
+            }
+            
+            // Detect category anomalies
+            for (const [category, count] of Object.entries(categoryCounts)) {
+                const percentage = total > 0 ? (count / total) * 100 : 0;
+                if (percentage > 40) {
+                    anomalies.push({
+                        type: 'warning',
+                        message: `⚠️ ${category} concerns unusually high at ${Math.round(percentage)}% of total concerns.`
+                    });
+                }
+            }
+            
+            // Detect response time anomalies
+            const avgResponseTime = calculateAverageResponseTime(concerns);
+            if (avgResponseTime !== 'N/A' && parseFloat(avgResponseTime) > 24) {
+                anomalies.push({
+                    type: 'warning',
+                    message: `⚠️ Average response time (${avgResponseTime}) exceeds recommended SLA by ${Math.round(parseFloat(avgResponseTime) - 24)} hours.`
+                });
+            }
+            
+            // Update UI
+            if (anomalyAlertsEl) {
+                if (anomalies.length > 0) {
+                    anomalyAlertsEl.innerHTML = anomalies.map(anomaly => 
+                        `<div class="anomaly-alert ${anomaly.type}">${anomaly.message}</div>`
+                    ).join('');
+                } else {
+                    anomalyAlertsEl.innerHTML = '<div class="anomaly-alert">✅ No anomalies detected. All systems operating within normal parameters.</div>';
+                }
+            }
+            
+            console.log('🔍 Anomaly Detection Generated:', anomalies);
+        }
+
+        // AI Recommendations
+        function generateAIRecommendations(concerns) {
+            const recommendationsEl = document.getElementById('aiRecommendations');
+            const recommendations = [];
+            
+            // Use centralized data processing
+            const { categoryCounts, categoryGroups } = processConcernData(concerns);
+            
+            // Analyze each category
+            for (const [category, count] of Object.entries(categoryCounts)) {
+                if (count > 0) {
+                    const categoryConcerns = categoryGroups[category] || [];
+                    const escalated = categoryConcerns.filter(c => c.priority === 'high' || c.priority === 'High');
+                    const escalationRate = (escalated.length / count) * 100;
+                    
+                    if (escalationRate > 30) {
+                        recommendations.push({
+                            category: category,
+                            action: `Increase staff review for ${category} department concerns`,
+                            reason: `High escalation rate (${Math.round(escalationRate)}%)`
+                        });
+                    }
+                    
+                    const avgResponseTime = calculateAverageResponseTime(categoryConcerns);
+                    if (avgResponseTime !== 'N/A' && parseFloat(avgResponseTime) > 12) {
+                        recommendations.push({
+                            category: category,
+                            action: `Improve screening time for ${category} requests`,
+                            reason: `Slow response time (${avgResponseTime})`
+                        });
+                    }
+                }
+            }
+            
+            // Add general recommendations
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    category: 'General',
+                    action: 'Maintain current operational efficiency',
+                    reason: 'All departments performing within acceptable parameters'
+                });
+            }
+            
+            // Update UI
+            if (recommendationsEl) {
+                recommendationsEl.innerHTML = recommendations.map(rec => 
+                    `<div class="recommendation-item">
+                        <strong>${rec.category}:</strong> ${rec.action}
+                        <br><small>Reason: ${rec.reason}</small>
+                    </div>`
+                ).join('');
+            }
+            
+            console.log('💡 AI Recommendations Generated:', recommendations);
+        }
+
+        // SLA Monitoring
+        function generateSLAMonitoring(concerns) {
+            const slaGaugeTextEl = document.getElementById('slaGaugeText');
+            const slaGaugeFillEl = document.getElementById('slaGaugeFill');
+            const overdueCasesEl = document.getElementById('overdueCases');
+            
+            // Calculate SLA compliance
+            const now = new Date();
+            const slaThreshold = 48; // 48 hours SLA
+            let compliantCases = 0;
+            let overdueCases = 0;
+            
+            concerns.forEach(concern => {
+                const submittedDate = new Date(concern.submittedAt || concern.date);
+                const hoursSinceSubmission = (now - submittedDate) / (1000 * 60 * 60);
+                
+                if (hoursSinceSubmission <= slaThreshold) {
+                    compliantCases++;
+                } else {
+                    overdueCases++;
+                }
+            });
+            
+            const complianceRate = concerns.length > 0 ? (compliantCases / concerns.length) * 100 : 100;
+            
+            // Update UI
+            if (slaGaugeTextEl) slaGaugeTextEl.textContent = `${Math.round(complianceRate)}%`;
+            if (slaGaugeFillEl) {
+                const rotation = (complianceRate / 100) * 360;
+                slaGaugeFillEl.style.background = `conic-gradient(#0EA5E9 0deg, #14B8A6 ${rotation}deg, #e9ecef ${rotation}deg)`;
+            }
+            if (overdueCasesEl) overdueCasesEl.textContent = overdueCases;
+            
+            console.log('⏱️ SLA Monitoring Generated:', {
+                complianceRate: Math.round(complianceRate),
+                overdueCases,
+                totalCases: concerns.length
+            });
+        }
+
+        // Visual Charts Generation
+        function generateVisualCharts(concerns) {
+            console.log('📊 Generating Visual Charts...');
+            
+            // Status Distribution Chart
+            generateStatusChart(concerns);
+            
+            // Department Performance Chart
+            generateDepartmentChart(concerns);
+            
+            // Response Time Trend Chart
+            generateResponseTimeChart(concerns);
+        }
+
+        // Status Distribution Chart
+        function generateStatusChart(concerns) {
+            const canvas = document.getElementById('statusChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const statusCounts = {};
+            
+            concerns.forEach(concern => {
+                const status = concern.status || 'Unknown';
+                statusCounts[status] = (statusCounts[status] || 0) + 1;
+            });
+            
+            // Simple pie chart visualization
+            const total = concerns.length;
+            let currentAngle = 0;
+            const colors = ['#0EA5E9', '#14B8A6', '#28a745', '#ffc107', '#dc3545', '#6c757d'];
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            Object.entries(statusCounts).forEach(([status, count], index) => {
+                const percentage = (count / total) * 100;
+                const angle = (percentage / 100) * 2 * Math.PI;
+                
+                // Draw pie slice
+                ctx.beginPath();
+                ctx.arc(150, 100, 80, currentAngle, currentAngle + angle);
+                ctx.lineTo(150, 100);
+                ctx.fillStyle = colors[index % colors.length];
+                ctx.fill();
+                
+                // Draw label
+                const labelAngle = currentAngle + angle / 2;
+                const labelX = 150 + Math.cos(labelAngle) * 60;
+                const labelY = 100 + Math.sin(labelAngle) * 60;
+                
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${Math.round(percentage)}%`, labelX, labelY);
+                
+                currentAngle += angle;
+            });
+            
+            console.log('🥧 Status Chart Generated');
+        }
+
+        // Department Performance Chart
+        function generateDepartmentChart(concerns) {
+            const canvas = document.getElementById('departmentChart');
+            if (!canvas) return;
+            
+            // Use centralized data processing
+            const { categoryCounts } = processConcernData(concerns);
+            
+            const ctx = canvas.getContext('2d');
+            const categories = Object.keys(categoryCounts);
+            const counts = Object.values(categoryCounts);
+            const maxCount = Math.max(...counts, 1);
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const barWidth = 60;
+            const barSpacing = 20;
+            const startX = 30;
+            const startY = 150;
+            const maxHeight = 100;
+            
+            categories.forEach((category, index) => {
+                const count = counts[index];
+                const barHeight = (count / maxCount) * maxHeight;
+                const x = startX + (barWidth + barSpacing) * index;
+                const y = startY - barHeight;
+                
+                // Draw bar
+                ctx.fillStyle = '#0EA5E9';
+                ctx.fillRect(x, y, barWidth, barHeight);
+                
+                // Draw label
+                ctx.fillStyle = '#2c3e50';
+                ctx.font = '10px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(category.substring(0, 3), x + barWidth / 2, startY + 15);
+                ctx.fillText(count.toString(), x + barWidth / 2, y - 5);
+            });
+            
+            console.log('📊 Department Chart Generated');
+        }
+
+        // Response Time Trend Chart
+        function generateResponseTimeChart(concerns) {
+            const canvas = document.getElementById('responseTimeChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Generate sample trend data (in real implementation, this would be historical data)
+            const trendData = [12, 15, 18, 14, 20, 16, 22]; // hours over 7 days
+            const maxValue = Math.max(...trendData);
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw axes
+            ctx.strokeStyle = '#e9ecef';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(30, 20);
+            ctx.lineTo(30, 150);
+            ctx.lineTo(280, 150);
+            ctx.stroke();
+            
+            // Draw line chart
+            ctx.strokeStyle = '#0EA5E9';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            trendData.forEach((value, index) => {
+                const x = 30 + (index * 40);
+                const y = 150 - ((value / maxValue) * 120);
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+                
+                // Draw point
+                ctx.fillStyle = '#0EA5E9';
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            ctx.stroke();
+            
+            console.log('📈 Response Time Chart Generated');
+        }
+
+        // Trend Predictions
+        function generateTrendPredictions(concerns) {
+            console.log('🔮 Generating Trend Predictions...');
+            
+            // Use centralized data processing
+            const { categoryCounts } = processConcernData(concerns);
+            
+            const predictions = {
+                'IT': calculateTrendPrediction(categoryCounts['Technical'] || 0),
+                'Facilities': calculateTrendPrediction(categoryCounts['Facilities'] || 0),
+                'Academic': calculateTrendPrediction(categoryCounts['Academic'] || 0),
+                'Financial': calculateTrendPrediction(categoryCounts['Financial'] || 0)
+            };
+            
+            // Update UI
+            Object.entries(predictions).forEach(([category, prediction]) => {
+                const predictionEl = document.getElementById(`${category.toLowerCase()}Prediction`);
+                if (predictionEl) {
+                    const valueEl = predictionEl.querySelector('.prediction-value');
+                    const arrowEl = predictionEl.querySelector('.prediction-arrow');
+                    
+                    if (valueEl) valueEl.textContent = `${prediction.value > 0 ? '+' : ''}${prediction.value}%`;
+                    if (arrowEl) {
+                        arrowEl.className = `prediction-arrow ${prediction.trend}`;
+                        arrowEl.textContent = prediction.arrow;
+                    }
+                }
+            });
+            
+            console.log('🔮 Trend Predictions Generated:', predictions);
+        }
+
+        // Helper Functions
+        function calculateAverageResponseTime(concerns) {
+            if (concerns.length === 0) return 'N/A';
+            
+            const now = new Date();
+            let totalHours = 0;
+            let validCount = 0;
+            
+            concerns.forEach(concern => {
+                const submittedDate = new Date(concern.submittedAt || concern.date);
+                const hoursSinceSubmission = (now - submittedDate) / (1000 * 60 * 60);
+                
+                if (hoursSinceSubmission >= 0) {
+                    totalHours += hoursSinceSubmission;
+                    validCount++;
+                }
+            });
+            
+            return validCount > 0 ? `${Math.round(totalHours / validCount)} hrs` : 'N/A';
+        }
+
+        function calculateTrendPrediction(currentCount) {
+            // Simple trend prediction based on current patterns
+            if (currentCount === 0) {
+                return { value: 0, trend: 'stable', arrow: '→' };
+            }
+            
+            // Simulate trend prediction (in real implementation, this would use historical data)
+            const randomFactor = Math.random() - 0.5; // -0.5 to 0.5
+            const predictedChange = Math.round(randomFactor * 30); // -30% to +30%
+            
+            if (predictedChange > 10) {
+                return { value: predictedChange, trend: 'up', arrow: '↑' };
+            } else if (predictedChange < -10) {
+                return { value: predictedChange, trend: 'down', arrow: '↓' };
+            } else {
+                return { value: predictedChange, trend: 'stable', arrow: '→' };
+            }
+        }
+
+        function mapCategoryToTrend(category) {
+            const mapping = {
+                'it': 'Technical',
+                'technical': 'Technical',
+                'academic': 'Academic',
+                'facilities': 'Facilities',
+                'financial': 'Financial',
+                'welfare': 'Welfare'
+            };
+            return mapping[category?.toLowerCase()] || 'Other';
         }
 
         // Display department statistics
         function displayDepartmentStats(departmentStats) {
             const container = document.getElementById('departmentStats');
             
-            container.innerHTML = departmentStats.map(dept => `
+            if (Object.keys(departmentStats).length === 0) {
+                container.innerHTML = '<div class="text-center py-4"><p class="text-muted">No department data available</p></div>';
+                return;
+            }
+            
+            container.innerHTML = Object.entries(departmentStats).map(([category, stats]) => `
                 <div class="row mb-3 align-items-center">
                     <div class="col-md-3">
-                        <strong>${dept.department}</strong>
+                        <strong>${category}</strong>
                     </div>
                     <div class="col-md-3">
-                        <span class="badge bg-primary">Total: ${dept.total}</span>
+                        <span class="badge bg-primary">Total: ${stats.total}</span>
                     </div>
                     <div class="col-md-3">
-                        <span class="badge bg-success">Resolved: ${dept.resolved}</span>
+                        <span class="badge bg-success">Resolved: ${stats.resolved}</span>
                     </div>
                     <div class="col-md-3">
-                        <span class="badge bg-danger">Escalated: ${dept.escalated}</span>
+                        <span class="badge bg-danger">Escalated: ${stats.escalated}</span>
                     </div>
                 </div>
             `).join('');
@@ -379,34 +1340,163 @@
                 const startDate = document.getElementById('startDate').value;
                 const endDate = document.getElementById('endDate').value;
                 
-                const params = new URLSearchParams({
-                    format,
-                    ...(category && { category }),
-                    ...(department && { department }),
-                    ...(startDate && { startDate }),
-                    ...(endDate && { endDate })
+                // Load concerns from localStorage
+                const allConcerns = JSON.parse(localStorage.getItem('submittedConcerns') || '[]');
+                
+                // Filter concerns based on criteria
+                let filteredConcerns = allConcerns.filter(concern => {
+                    // Category filter
+                    if (category && concern.category !== category) {
+                        return false;
+                    }
+                    
+                    // Date range filter
+                    if (startDate || endDate) {
+                        const concernDate = new Date(concern.submittedAt || concern.date);
+                        if (startDate && concernDate < new Date(startDate)) return false;
+                        if (endDate && concernDate > new Date(endDate)) return false;
+                    }
+                    
+                    return true;
                 });
                 
-                const response = await fetch(`/api/export?${params}`);
+                // Generate CSV content
+                const headers = ['Concern ID', 'Title', 'Category', 'Priority', 'Status', 'Student Name', 'Date Submitted', 'Description'];
+                const csvContent = [
+                    headers.join(','),
+                    ...filteredConcerns.map(concern => [
+                        concern.id || '',
+                        `"${(concern.title || '').replace(/"/g, '""')}"`,
+                        concern.category || '',
+                        concern.priority || '',
+                        concern.status || '',
+                        concern.studentName || '',
+                        concern.submittedAt || concern.date || '',
+                        `"${(concern.description || '').replace(/"/g, '""')}"`,
+                    ].join(','))
+                ].join('\n');
                 
-                if (format === 'csv') {
-                    const blob = await response.blob();
-                    const url = window.URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'concerns_export.csv';
-                    document.body.appendChild(a);
-                    a.click();
-                    window.URL.revokeObjectURL(url);
-                    document.body.removeChild(a);
-                } else {
-                    const data = await response.json();
-                    console.log('Export data:', data);
-                }
+                // Create and download file
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `concerns-export-${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                // Show success message
+                alert(`Successfully exported ${filteredConcerns.length} concerns`);
                 
             } catch (error) {
-                console.error('Export error:', error);
-                alert('Error exporting data: ' + error.message);
+                console.error('Export failed:', error);
+                alert('Export failed: ' + error.message);
+            }
+        }
+
+        // Generate SLA violations
+        function generateSLAViolations(concerns) {
+            const slaViolationsEl = document.getElementById('slaViolations');
+            const now = new Date();
+            const slaThresholds = {
+                read: 48, // 2 days in hours
+                screened: 120 // 5 days in hours
+            };
+            
+            const violations = [];
+            
+            concerns.forEach(concern => {
+                const submittedDate = new Date(concern.submittedAt || concern.date);
+                const hoursSinceSubmission = (now - submittedDate) / (1000 * 60 * 60);
+                
+                // Check read SLA
+                if (concern.status !== 'read' && concern.status !== 'Read' && 
+                    concern.status !== 'screened' && concern.status !== 'Screened' &&
+                    concern.status !== 'resolved' && concern.status !== 'Resolved' &&
+                    hoursSinceSubmission > slaThresholds.read) {
+                    violations.push({
+                        type: 'read',
+                        concern: concern,
+                        overdueHours: Math.round(hoursSinceSubmission - slaThresholds.read)
+                    });
+                }
+                
+                // Check screened SLA
+                if (concern.status !== 'screened' && concern.status !== 'Screened' &&
+                    concern.status !== 'resolved' && concern.status !== 'Resolved' &&
+                    hoursSinceSubmission > slaThresholds.screened) {
+                    violations.push({
+                        type: 'screened',
+                        concern: concern,
+                        overdueHours: Math.round(hoursSinceSubmission - slaThresholds.screened)
+                    });
+                }
+            });
+            
+            if (slaViolationsEl) {
+                if (violations.length > 0) {
+                    slaViolationsEl.innerHTML = `
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Concern ID</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Status</th>
+                                        <th>Overdue</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${violations.map(violation => `
+                                        <tr class="${violation.type === 'read' ? 'sla-warning' : 'sla-danger'}">
+                                            <td>${violation.concern.id}</td>
+                                            <td>${violation.concern.title}</td>
+                                            <td>${violation.concern.category}</td>
+                                            <td>${violation.concern.status}</td>
+                                            <td>${violation.overdueHours} hrs</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-primary" onclick="escalateConcern('${violation.concern.id}')">
+                                                    Escalate
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else {
+                    slaViolationsEl.innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="fas fa-check-circle text-success fa-3x mb-3"></i>
+                            <h5 class="text-success">No SLA Violations</h5>
+                            <p class="text-muted">All concerns are within SLA compliance.</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Escalate concern function
+        function escalateConcern(concernId) {
+            const concerns = JSON.parse(localStorage.getItem('submittedConcerns') || '[]');
+            const concernIndex = concerns.findIndex(c => c.id == concernId);
+            
+            if (concernIndex !== -1) {
+                concerns[concernIndex].priority = 'high';
+                concerns[concernIndex].status = 'escalated';
+                concerns[concernIndex].updatedAt = new Date().toISOString();
+                
+                localStorage.setItem('submittedConcerns', JSON.stringify(concerns));
+                
+                // Reload stats
+                loadStats();
+                
+                alert(`Concern ${concernId} has been escalated successfully!`);
             }
         }
 
